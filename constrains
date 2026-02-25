@@ -1,0 +1,182 @@
++--------------------+
+| Database           |
++--------------------+
+| 56r                |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
+| yash               |
++--------------------+
+6 rows in set (0.0014 sec)
+ MySQL  localhost:33060+ ssl  SQL > use yash;
+Default schema set to `yash`.
+Fetching global names, object names from `yash` for auto-completion... Press ^C to stop.
+ MySQL  localhost:33060+ ssl  yash  SQL > show tables;
++----------------+
+| Tables_in_yash |
++----------------+
+| details        |
+| students       |
++----------------+
+2 rows in set (0.0012 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from details;
++---------+----------+--------+------------+-------+-------+-------------+---------+
+| rollnum | fullname | branch | percentage | grade | atte  | phone       | address |
++---------+----------+--------+------------+-------+-------+-------------+---------+
+|       1 | kiran    | EEE    |      98.56 | A     | 75.22 |  8688044632 | Kmm     |
+|       3 | sai      | AIML   |         72 | B     | 68.00 |   789372937 | Khmm    |
+|       4 | swamy    | CSD    |         91 | A     | 72.00 | 73972038292 | Nal     |
+|       5 | aravind  | EEE    |         82 | B     | 90.00 |  6372828389 | Pal     |
+|       6 | prasad   | ECE    |         82 | B     | 87.00 |  8492773818 | kotha   |
+|       2 | akash    | CSE    |         87 | B     | 82.02 |  7392627381 | vij     |
++---------+----------+--------+------------+-------+-------+-------------+---------+
+6 rows in set (0.0008 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > create table union(
+                                       -> id int unique,
+                                       -> name varchar(100)
+                                       -> );
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'union(
+id int unique,
+name varchar(100)
+)' at line 1
+ MySQL  localhost:33060+ ssl  yash  SQL > create table union( id int _uni, name varchar(100) );
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'union( id int _uni, name varchar(100) )' at line 1
+ MySQL  localhost:33060+ ssl  yash  SQL > create table _uni(
+                                       -> id int unique,
+                                       -> name varchar(100)
+                                       -> );
+Query OK, 0 rows affected (0.1452 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > desc _uni;
++-------+--------------+------+-----+---------+-------+
+| Field | Type         | Null | Key | Default | Extra |
++-------+--------------+------+-----+---------+-------+
+| id    | int          | YES  | UNI | NULL    |       |
+| name  | varchar(100) | YES  |     | NULL    |       |
++-------+--------------+------+-----+---------+-------+
+2 rows in set (0.0269 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > insert into _uni values(1,'Hanmanth');
+Query OK, 1 row affected (0.0251 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from _uni;
++----+----------+
+| id | name     |
++----+----------+
+|  1 | Hanmanth |
++----+----------+
+1 row in set (0.0006 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > insert into _uni(name) values('Hanmanth');
+Query OK, 1 row affected (0.0245 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from _uni;
++------+----------+
+| id   | name     |
++------+----------+
+|    1 | Hanmanth |
+| NULL | Hanmanth |
++------+----------+
+2 rows in set (0.0006 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > insert into _uni values(1,'nirwan');
+ERROR: 1062: Duplicate entry '1' for key '_uni.id'
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from _uni;
++------+----------+
+| id   | name     |
++------+----------+
+|    1 | Hanmanth |
+| NULL | Hanmanth |
++------+----------+
+2 rows in set (0.0006 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > insert into _uni values(2,'nirwan');
+Query OK, 1 row affected (0.0062 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from _uni;
++------+----------+
+| id   | name     |
++------+----------+
+|    1 | Hanmanth |
+| NULL | Hanmanth |
+|    2 | nirwan   |
++------+----------+
+3 rows in set (0.0006 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > create table _not(
+                                       -> id int,
+                                       -> name varchar(100) not null
+                                       -> );
+Query OK, 0 rows affected (0.0384 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from _not;
+Empty set (0.0014 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > desc _not;
++-------+--------------+------+-----+---------+-------+
+| Field | Type         | Null | Key | Default | Extra |
++-------+--------------+------+-----+---------+-------+
+| id    | int          | YES  |     | NULL    |       |
+| name  | varchar(100) | NO   |     | NULL    |       |
++-------+--------------+------+-----+---------+-------+
+2 rows in set (0.0016 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > insert into _not values(1,'sathwika');
+Query OK, 1 row affected (0.0105 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from _not;
++----+----------+
+| id | name     |
++----+----------+
+|  1 | sathwika |
++----+----------+
+1 row in set (0.0005 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > insert into _not values(1);
+
+ MySQL  localhost:33060+ ssl  yash  SQL > insert into _not values(1,'shivam');
+Query OK, 1 row affected (0.0239 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from _not;
++----+----------+
+| id | name     |
++----+----------+
+|  1 | sathwika |
+|  1 | shivam   |
++----+----------+
+2 rows in set (0.0006 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > create table student1(
+                                       -> id int,
+                                       -> country varchar(50) Default 'india'
+                                       -> );
+Query OK, 0 rows affected (0.0407 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from student1;
+Empty set (0.0016 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > desc student1;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| id      | int         | YES  |     | NULL    |       |
+| country | varchar(50) | YES  |     | india   |       |
++---------+-------------+------+-----+---------+-------+
+2 rows in set (0.0026 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > create table students(
+                                       -> id int,
+                                       -> age int check(age>18)
+                                       -> );
+ERROR: 1050: Table 'students' already exists
+ MySQL  localhost:33060+ ssl  yash  SQL > create table studentt( id int, age int check(age>18) );
+Query OK, 0 rows affected (0.0433 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > desc studentt;
++-------+------+------+-----+---------+-------+
+| Field | Type | Null | Key | Default | Extra |
++-------+------+------+-----+---------+-------+
+| id    | int  | YES  |     | NULL    |       |
+| age   | int  | YES  |     | NULL    |       |
++-------+------+------+-----+---------+-------+
+2 rows in set (0.0045 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > create table _au(
+                                       -> id int unique not null auto-increment;
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'auto-increment' at line 2
+ MySQL  localhost:33060+ ssl  yash  SQL > create table _au( id int unique not null auto-increment;
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'auto-increment' at line 1
+ MySQL  localhost:33060+ ssl  yash  SQL > create table _au( id int unique not null auto-increment name varchar(100))auto-increment=1000;
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'auto-increment name varchar(100))auto-increment=1000' at line 1
+ MySQL  localhost:33060+ ssl  yash  SQL > create table _au(
+                                       -> id int unique not null auto-increment,
+                                       -> name varchar(100)
+                                       -> ) auto-increment=1000;
+
+
+
+
+
+
+
+
